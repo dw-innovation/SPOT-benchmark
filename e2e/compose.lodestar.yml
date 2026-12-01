@@ -204,6 +204,9 @@ services:
       LLM_API_KEY: ${LLM_API_KEY:?set by stack.sh from the chat .env}
       LLM_BASE_URL: ${LLM_BASE_URL:?set by stack.sh from the chat .env}
       LLM_MODEL: ${LLM_MODEL:?set by stack.sh from the chat .env}
+      # RL8-settings: model settings from the shell that starts the stack (empty = not sent, the hub's defaults)
+      LLM_REASONING_EFFORT: ${LLM_REASONING_EFFORT:-}
+      LLM_TEMPERATURE: ${LLM_TEMPERATURE:-}
       LLM_NO_CACHE: "1"
       SPOT_RATE_LIMIT: "0"       # the benchmark sends many turns from one client
       SPOT_DEBUG: "1"            # the answer lists the tools a turn called (the conversation suite checks them)

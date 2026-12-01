@@ -246,6 +246,11 @@ A turn may check the query, tools used or avoided, the summary box, the result c
 language and the chat's own checks (decline, limits, leaks, a question on a clear request). A hub error that stays after
 one retry is a harness error (the case is played again, twice at most), never a fail.
 
+To measure a model setting of the chat, start the stack with it: `LLM_REASONING_EFFORT=low ./bench stack up` (or
+`LLM_TEMPERATURE=...`); only the chat is recreated, and `./bench stack up` without them goes back to the hub's defaults
+(the chat then sends neither). The official chat run (`./bench official --path chat`) takes the same variables from the
+shell.
+
 The groups `rl-state`, `rl-wording`, `rl-lang`, `rl-dropped` and `rl-vague` (ids `RL-<kind>-<n>`, session 3b) are
 invented look-alikes of the failure catalogue's kinds, written to fail or flap on the chat as it stood on 1 Dec 2026 and
 to be right once the fix sessions are done. The suite compares a circle's coordinates and an object's name in a settled
