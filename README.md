@@ -246,6 +246,11 @@ A turn may check the query, tools used or avoided, the summary box, the result c
 language and the chat's own checks (decline, limits, leaks, a question on a clear request). A hub error that stays after
 one retry is a harness error (the case is played again, twice at most), never a fail.
 
+The groups `rl-state`, `rl-wording`, `rl-lang`, `rl-dropped` and `rl-vague` (ids `RL-<kind>-<n>`, session 3b) are
+invented look-alikes of the failure catalogue's kinds, written to fail or flap on the chat as it stood on 1 Dec 2026 and
+to be right once the fix sessions are done. The suite compares a circle's coordinates and an object's name in a settled
+form (";" as ",", accents folded), so such spellings are not false fails; the search itself is not changed.
+
 ### Logged conversations (session 1a of the reliability plan)
 
 `python -m e2e real-conversations prepare|merge|run|measure|labelled` (`e2e/realconv.py`; add `--with pyarrow` to the

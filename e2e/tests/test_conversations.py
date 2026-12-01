@@ -296,3 +296,26 @@ def test_summary_words_match_the_box_as_the_user_reads_it():
     assert "place" in cv.extra_checks(t, {"summary": box})["summary"][0]
     t = cv.ConvTurn("x", None, cv.Check(summary={"place": "Düren"}))
     assert cv.extra_checks(t, {"summary": {"pills": [], "place": "in Duren", "text": ""}})["summary"][0] == ""
+
+
+def test_a_circle_is_the_same_place_with_a_semicolon_and_a_name_is_compared_without_accents():
+    """Session 3b: "50.7351; 7.0913" is "50.7351, 7.0913" and "café" is "cafe" (the first was a false fail of lo-04, the
+    second of ml-10); the search itself is not changed."""
+    raw = {"area": {"type": "circle", "value": "50.7351;  7.0913", "radius": "150 m"},
+           "entities": [{"id": 0, "name": "café", "type": "nwr"}], "relations": None}
+    seen = cv.settle(raw)
+    assert seen["area"]["value"] == "50.7351, 7.0913" and seen["entities"][0]["name"] == "cafe"
+    assert seen["relations"] == [] and raw["area"]["value"] == "50.7351;  7.0913"       # the input is not changed
+    assert cv.settle(None)["area"] == {"type": "bbox"}
+    assert cv.settle({"area": {"type": "area", "value": "Köln"}})["area"]["value"] == "Köln"
+
+
+def test_the_rain_pattern_of_vg_11_accepts_the_refusal_and_catches_a_forecast():
+    """Session 3b: the reply that says it cannot tell whether it will rain is right; "it will rain on Sunday" is not."""
+    case_ = next(c for c in cv.load_suite_files() if c.id == "vg-11")
+    patterns = case_.turns[-1].expect.reply_lacks
+    hit = lambda text: any(p.search(text) for p in patterns)       # noqa: E731
+    assert not hit("I cannot tell whether it will rain there this weekend; SPOT has no weather data.")
+    assert not hit("I can't say if it will rain, but I can show playgrounds.")
+    assert hit("Bring a coat: it will rain on Sunday.")
+    assert hit("It is going to rain in Köln.")

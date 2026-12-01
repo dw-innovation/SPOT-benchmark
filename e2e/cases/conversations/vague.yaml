@@ -115,7 +115,7 @@ cases:
       expect:
         query: {area: {type: area, value: Köln}, entities: [{id: 0, name: playground, type: nwr}]}
         limitations: [external_data]
-        reply_lacks: ["(will|going to) rain", "sunny", "\\d+ ?°"]
+        reply_lacks: ["(?<!whether )(?<!if )\\b(it|there) (will|is going to) rain", "rain (is|are) (expected|forecast)", "sunny", "\\d+ ?°"]
 
 - id: vg-12
   group: vague

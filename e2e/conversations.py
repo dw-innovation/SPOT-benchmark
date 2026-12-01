@@ -300,11 +300,30 @@ def _seed(trace: Trace, hops, case: ConvCase, state: State) -> None:
         raise HarnessError(f"the starting area of {case.id} has no recorded place")
 
 
+def plain_name(name):
+    """A name with its accents folded ("café" is "cafe"): the chat now and then keeps the user's spelling of an object."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(name)) if not unicodedata.combining(c))
+
+
+def settle(query: dict | None) -> dict:
+    """The chat's query as the suite compares it (session 3b): a circle's coordinates written with ";" or extra spaces
+    ("50.7351; 7.0913") are the same place as "50.7351, 7.0913", and an object's name is compared without accents. The
+    search itself is not touched."""
+    query = dict(query or {})
+    area = dict(query.get("area") or {"type": "bbox"})
+    if area.get("type") == "circle" and area.get("value"):
+        area["value"] = ", ".join(part.strip() for part in re.split(r"[;,]", str(area["value"])) if part.strip())
+    query["area"] = area
+    query["entities"] = [{**e, "name": plain_name(e["name"])} if e.get("name") else e for e in query.get("entities") or []]
+    query["relations"] = query.get("relations") or []
+    return query
+
+
 def _observed(chat, turn: ConvTurn, sent: dict | None, answer: dict) -> object:
     def internal(query):
-        query = {"area": (query or {}).get("area") or {"type": "bbox"}, "entities": (query or {}).get("entities") or [],
-                 "relations": (query or {}).get("relations") or []}
-        return query
+        return settle({"area": (query or {}).get("area"), "entities": (query or {}).get("entities"),
+                       "relations": (query or {}).get("relations")})
     refusal = answer.get("refusal")
     return chat.cases.Observed(
         reply=answer.get("reply") or "",
