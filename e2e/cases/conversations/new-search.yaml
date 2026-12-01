@@ -39,7 +39,7 @@ cases:
       expect:
         uses: [new_query]
         query: {area: {type: area, value: Köln}, entities: [{id: 0, name: park, type: nwr}]}
-        summary: {pills: [park], place: Köln}
+        summary: {pills: [park], place: "Köln|Cologne"}
         results: some
 
 - id: ns-04

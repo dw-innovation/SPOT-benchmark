@@ -283,3 +283,16 @@ def test_run_suite_skips_what_is_done_and_replays_a_harness_error(tmp_path):
         assert again["jobs"] == 0                                                # nothing left to play
     finally:
         module.play_case = original_play
+
+
+def test_summary_words_match_the_box_as_the_user_reads_it():
+    """The box shows plural display names and Nominatim's place names: a pill matches by its stem, a place by any of its
+    alternatives, accents folded."""
+    box = {"pills": ["pharmacies", "bus stops"], "place": "in Cologne", "text": "Searching for (pharmacies) in Cologne"}
+    t = cv.ConvTurn("x", None, cv.Check(summary={"pills": ["pharmacy", "bus stop"], "place": "Köln|Cologne"}))
+    assert cv.extra_checks(t, {"summary": box})["summary"][0] == ""
+    t = cv.ConvTurn("x", None, cv.Check(summary={"pills": ["bakery"], "place": "Bonn"}))
+    assert "no pill" in cv.extra_checks(t, {"summary": box})["summary"][0]
+    assert "place" in cv.extra_checks(t, {"summary": box})["summary"][0]
+    t = cv.ConvTurn("x", None, cv.Check(summary={"place": "Düren"}))
+    assert cv.extra_checks(t, {"summary": {"pills": [], "place": "in Duren", "text": ""}})["summary"][0] == ""

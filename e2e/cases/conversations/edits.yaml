@@ -11,7 +11,7 @@ cases:
         query:
           area: {type: area, value: Köln}
           entities: [{id: 0, name: cafe, type: nwr, properties: [{name: outdoor seating}]}]
-        summary: {pills: [cafe], place: Köln}
+        summary: {pills: [cafe], place: "Köln|Cologne"}
 
 - id: ed-02
   group: edits
@@ -76,7 +76,7 @@ cases:
         avoids: [new_query]
         query:
           area: {type: area, value: Düren}
-          entities: [{id: 0, name: supermarket, type: nwr}, {id: 1, name: bus stop, type: nwr}, {id: 2, name: parking, type: nwr}]
+          entities: [{id: 0, name: supermarket, type: nwr}, {id: 1, name: bus stop, type: nwr}, {id: 2, name: car park, type: nwr}]
           relations:
             - {source: 0, target: 1, type: distance, value: 500 m}
             - {source: 0, target: 2, type: distance, value: 100 m}
@@ -91,7 +91,7 @@ cases:
       expect:
         avoids: [new_query]
         query: {area: {type: area, value: Köln}, entities: [{id: 0, name: restaurant, type: nwr}]}
-        summary: {pills: [restaurant], place: Köln}
+        summary: {pills: [restaurant], place: "Köln|Cologne"}
     - user: only the vegan ones
       expect:
         avoids: [new_query]
@@ -112,7 +112,7 @@ cases:
       expect:
         avoids: [new_query]
         query: {area: {type: area, value: Köln}, entities: [{id: 0, name: playground, type: nwr}]}
-        summary: {pills: [playground], place: Köln}
+        summary: {pills: [playground], place: "Köln|Cologne"}
 
 - id: ed-07
   group: edits

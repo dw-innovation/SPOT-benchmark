@@ -138,7 +138,7 @@ cases:
         query:
           area: {type: area, value: Düren}
           entities: [{id: 0, name: pharmacy, type: nwr}, {id: 1, name: train station, type: nwr}]
-          relations: [{source: 0, target: 1, type: distance, value: 500 m}]
+          relations: [{source: 0, target: 1, type: distance, value: 250 m}]
 - id: wd-13
   group: wording
   turns:
@@ -281,6 +281,6 @@ cases:
         query:
           area: {type: area, value: Veles}
           entities:
-            - {id: 0, name: camp site, type: nwr}
+            - {id: 0, name: campsite, type: nwr}
             - {id: 1, name: river, type: nwr, properties: [{name: name, operator: "~", value: Vardar}]}
           relations: [{source: 0, target: 1, type: distance, value: 200 m}]

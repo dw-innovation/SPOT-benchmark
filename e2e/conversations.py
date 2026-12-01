@@ -339,23 +339,35 @@ def detect_language(text: str) -> str | None:
     return best
 
 
+def _fold(text) -> str:
+    """Case and accents folded: the box shows Nominatim's names ("Cologne", "Duren")."""
+    import unicodedata
+    return "".join(c for c in unicodedata.normalize("NFD", str(text or "").casefold()) if not unicodedata.combining(c))
+
+
+def _pill_matches(wanted: str, shown: str) -> bool:
+    """A pill shows the plural display name ("pharmacies" for pharmacy): the wanted word is a prefix or a part."""
+    wanted = _fold(wanted)
+    return wanted in shown or (len(wanted) >= 5 and shown.startswith(wanted[:-1] if wanted.endswith("y") else wanted[:-2]))
+
+
 def extra_checks(turn: ConvTurn, observed: dict) -> dict[str, tuple[str, str]]:
     """name -> (what went wrong or "", the hop it points to)."""
     wanted, out = turn.extra, {}
     if wanted.summary is not None:
         box = observed["summary"] or {}
-        pills = [p.casefold() for p in box.get("pills") or []]
+        pills = [_fold(p) for p in box.get("pills") or []]
         problems = []
         if wanted.summary.get("empty") and box.get("text"):
             problems.append(f"the box shows \"{box.get('text')}\" but no search is expected")
         for pill in wanted.summary.get("pills") or []:
-            if not any(str(pill).casefold() in shown for shown in pills):
+            if not any(_pill_matches(str(pill), shown) for shown in pills):
                 problems.append(f"no pill \"{pill}\" (pills: {', '.join(box.get('pills') or []) or 'none'})")
         place = wanted.summary.get("place")
-        if place and str(place).casefold() not in str(box.get("place") or "").casefold():
+        if place and not any(_fold(alt) in _fold(box.get("place")) for alt in str(place).split("|")):
             problems.append(f"place \"{box.get('place')}\" lacks \"{place}\"")
         for text in wanted.summary.get("text_has") or []:
-            if str(text).casefold() not in str(box.get("text") or "").casefold():
+            if _fold(text) not in _fold(box.get("text")):
                 problems.append(f"the box text lacks \"{text}\"")
         out["summary"] = ("; ".join(problems), "frontend")
     if wanted.results is not None:

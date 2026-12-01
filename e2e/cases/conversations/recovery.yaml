@@ -32,7 +32,7 @@ cases:
           area: {type: area, value: Köln}
           entities: [{id: 0, name: hotel, type: nwr}, {id: 1, name: fuel station, type: nwr}]
           relations: [{source: 0, target: 1, type: distance, value: 100 m}]
-        summary: {pills: [hotel, fuel station], place: Köln}
+        summary: {pills: [hotel, fuel station], place: "Köln|Cologne"}
 
 - id: rc-03
   group: recovery
