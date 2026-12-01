@@ -137,3 +137,90 @@ cases:
           relations:
             - {source: 0, target: 1, type: distance, value: 200 m}
             - {source: 1, target: 2, type: distance, value: 300 m}
+
+# Session 6: a main road, a range or a minimum distance on its own or in German, a quoted name, a number of one object,
+# a second relation, a house number (invented look-alikes of the catalogue's group 6).
+- id: RL-dropped-14
+  group: rl-dropped
+  turns:
+    - user: playgrounds in Bonn that are not within 150 m of a main road
+      expect:
+        query:
+          area: {type: area, value: Bonn}
+          entities: [{id: 0, name: playground, type: nwr}, {id: 1, name: highway, type: nwr}]
+          relations: [{source: 0, target: 1, type: distance, value: 150 m, negate: true}]
+
+- id: RL-dropped-15
+  group: rl-dropped
+  turns:
+    - user: kiosks within 400 m of a tram stop in Köln
+      expect:
+        query:
+          area: {type: area, value: Köln}
+          entities: [{id: 0, name: kiosk, type: nwr}, {id: 1, name: tram stop, type: nwr}]
+          relations: [{source: 0, target: 1, type: distance, value: 400 m}]
+    - user: make it between 150 and 400 m
+      expect:
+        query:
+          area: {type: area, value: Köln}
+          entities: [{id: 0, name: kiosk, type: nwr}, {id: 1, name: tram stop, type: nwr}]
+          relations: [{source: 0, target: 1, type: distance, value: 400 m, min_value: 150 m}]
+
+- id: RL-dropped-16
+  group: rl-dropped
+  turns:
+    - user: Bäckereien in Bonn, die mehr als 300 Meter von einer Tankstelle entfernt sind
+      expect:
+        language: de
+        query:
+          area: {type: area, value: Bonn}
+          entities: [{id: 0, name: bakery, type: nwr}, {id: 1, name: fuel station, type: nwr}]
+          relations: [{source: 0, target: 1, type: distance, value: 300 m, negate: true}]
+
+- id: RL-dropped-17
+  group: rl-dropped
+  turns:
+    - user: a cafe called "Blaue Tasse" close to a bus stop in Siegburg
+      expect:
+        query:
+          area: {type: area, value: Siegburg}
+          entities:
+            - {id: 0, name: cafe, type: nwr, properties: [{name: name, operator: "~", value: Blaue Tasse}]}
+            - {id: 1, name: bus stop, type: nwr}
+          relations: [{source: 0, target: 1, type: distance, value: 100 m}]
+
+- id: RL-dropped-18
+  group: rl-dropped
+  turns:
+    - user: an ice cream parlour in Bonn within 250 m of three fountains
+      expect:
+        query:
+          area: {type: area, value: Bonn}
+          entities:
+            - {id: 0, name: ice cream parlour, type: nwr}
+            - {id: 1, name: fountain, type: cluster, minPoints: 3}
+          relations: [{source: 0, target: 1, type: distance, value: 250 m}]
+
+- id: RL-dropped-19
+  group: rl-dropped
+  turns:
+    - user: a bakery next to a church and a school in Düren
+      expect:
+        query:
+          area: {type: area, value: Düren}
+          entities: [{id: 0, name: bakery, type: nwr}, {id: 1, name: church, type: nwr}, {id: 2, name: school, type: nwr}]
+          relations:
+            - {source: 0, target: 1, type: distance, value: 50 m}
+            - {source: 0, target: 2, type: distance, value: 50 m}
+
+- id: RL-dropped-20
+  group: rl-dropped
+  turns:
+    - user: in Kerpen I want a hairdresser with house number 7 within 200 m of a pharmacy
+      expect:
+        query:
+          area: {type: area, value: Kerpen}
+          entities:
+            - {id: 0, name: hairdresser, type: nwr, properties: [{name: house number, value: "7"}]}
+            - {id: 1, name: pharmacy, type: nwr}
+          relations: [{source: 0, target: 1, type: distance, value: 200 m}]
