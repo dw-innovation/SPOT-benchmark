@@ -74,7 +74,7 @@ cases:
   turns:
     - user: a quiet spot to read outside in Brühl
       expect:
-        query: any
+        query: any_or_ask   # a park or a bench; or one question back (session 7)
         may_ask: true
 
 - id: RL-vague-09
@@ -82,7 +82,7 @@ cases:
   turns:
     - user: somewhere to have lunch outside in Düren
       expect:
-        query: any
+        query: any_or_ask   # a restaurant with outdoor seating; or one question back (session 7)
         may_ask: true
     - user: the first kind, but with a bus stop within 100 m
       expect:

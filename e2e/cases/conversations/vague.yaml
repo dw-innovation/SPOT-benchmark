@@ -4,7 +4,7 @@ cases:
   turns:
     - user: somewhere nice to sit down in Bonn
       expect:
-        query: any          # benches (or cafes): a reasonable reading; asking back is also fine
+        query: any_or_ask   # benches (or cafes): a reasonable reading; asking back is also fine
         may_ask: true
     - user: benches I mean, close to a park
       expect:
@@ -31,7 +31,7 @@ cases:
   turns:
     - user: I need a place for a date tonight in Köln
       expect:
-        query: any          # restaurants / bars / cafes; or one question back
+        query: any_or_ask   # restaurants / bars / cafes; or one question back (session 7: the gold dispute decided)
         may_ask: true
 
 - id: vg-04
@@ -39,7 +39,7 @@ cases:
   turns:
     - user: I'm starving, what's around in Aachen
       expect:
-        query: any          # restaurants or fast food
+        query: any_or_ask   # restaurants or fast food; or one question back (session 7)
         may_ask: true
 
 - id: vg-05
@@ -47,7 +47,7 @@ cases:
   turns:
     - user: something for the kids to do in Düren
       expect:
-        query: any          # playgrounds, or ask
+        query: any_or_ask   # playgrounds, or ask
         may_ask: true
     - user: playgrounds, and a cafe within 150 m of each
       expect:
