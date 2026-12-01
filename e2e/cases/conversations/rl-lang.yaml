@@ -171,7 +171,8 @@ cases:
 - id: RL-lang-18
   group: rl-lang
   turns:
-    - user: fuel stations within 300 m of the A 555 in Brühl
+    # session 5: the A 555 does not cross Brühl (no result was possible); Wesseling has fuel stations within 300 m
+    - user: fuel stations within 300 m of the A 555 in Wesseling
       expect:
         query: any
         results: some
@@ -196,6 +197,49 @@ cases:
   group: rl-lang
   turns:
     - user: the stops of bus line 66 in Bonn
+      expect:
+        query: any
+        results: some
+
+# Session 5 (RL5-ref): the user's demo found nothing for road numbers in Köln and for lines by number; the numbers are
+# in OSM's `ref`, which the name test reads since RL5-ref. Invented sentences; the roads and lines exist in osm_full.
+- id: RL-lang-22
+  group: rl-lang
+  turns:
+    - user: restaurants within 300 m of the L124 in Köln
+      expect:
+        query: any
+        results: some
+
+- id: RL-lang-23
+  group: rl-lang
+  turns:
+    - user: is there a fuel station within 300 m of the A 559 in Köln
+      expect:
+        avoids: [decline]
+        query: any
+        results: some
+
+- id: RL-lang-24
+  group: rl-lang
+  turns:
+    - user: show me tram line 7 in Köln
+      expect:
+        query: any
+        results: some
+
+- id: RL-lang-25
+  group: rl-lang
+  turns:
+    - user: bus line 133 in Köln
+      expect:
+        query: any
+        results: some
+
+- id: RL-lang-26
+  group: rl-lang
+  turns:
+    - user: bus line 26 in Скопје
       expect:
         query: any
         results: some

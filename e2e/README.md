@@ -180,7 +180,7 @@ request SPOT cannot answer (the right answer is a clear limit and no search). Th
 `basic`, `distance_unit` (every way of writing a distance), `spatial_term` ("near", "next to":
 the prompt's distance table), `multi_object`, `cluster`, `height_compare`, `colour`, `contains`
 (source = the container), `name_diacritics`, `name_nonlatin`, `same_name`, `any_bundle`,
-`property`, `area`, `several_areas`, `vague`, `limit`, `dialogue`, `route` (session 25a), `tag_candidates`
+`property`, `area`, `several_areas`, `vague`, `limit`, `dialogue`, `route` (session 25a; g297 a line known only by its number in `ref`), `road_number` (RL5-ref, session 5 of the reliability plan: g298, g299, a road by the number in its `ref`, which the name test reads as a whole token and the gold reads with its own `ref_matches`), `tag_candidates`
 (CAP-c1: a word that is not a SPOT descriptor whose right reading is not the tag search's first candidate, or
 is, as a check that the chat keeps it; d21 is the dialogue where the chat asks which crossing is meant),
 `all_conditions` (CAP-c2: several conditions in one sentence, objects, properties, clusters and relations, and

@@ -53,7 +53,8 @@ these columns; any importer that fills them works:
   query reads its area through it. Recommended: a GIN index on `tags` (`jsonb_ops`, for "has the
   key"), and `sql/speed.sql`, which adds the `spot_tag_tokens(tags)` GIN index for "=" and seven
   pg_trgm indexes for "~" on the name keys and an eighth on `spot_name_text(tags)` (every name key of an object,
-  CAP-c5: the query API's name test reads `alt_name` and `name:*` from it); the query API checks for the
+  CAP-c5: the query API's name test reads `alt_name` and `name:*` from it), and a GIN index on
+  `spot_ref_tokens(tags)` (road and line numbers in `ref` and the other `*_ref` keys, RL5-ref); the query API checks for the
   token index and the names index itself (`TAG_TOKENS=auto`, `NAME_MATCH=auto`) and runs without them, slower
   or reading the key `name` alone.
 - A view is fine: the GitHub importer (`SPOT-osm2pgsql-docker`) makes `planet` a `UNION ALL` view
