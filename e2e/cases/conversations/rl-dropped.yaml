@@ -154,7 +154,7 @@ cases:
 - id: RL-dropped-15
   group: rl-dropped
   turns:
-    - user: kiosks within 400 m of a tram stop in Köln
+    - user: kiosks in Köln within 400 m of some tram stop
       expect:
         query:
           area: {type: area, value: Köln}
