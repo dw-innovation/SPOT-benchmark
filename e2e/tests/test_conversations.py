@@ -209,6 +209,8 @@ def test_a_case_may_start_from_a_query():
 def test_the_final_query_is_always_checked():
     c = case([turn("hello")])
     assert cv.missing_final_checks([c]) == ["t"]
+    declined = case([turn("how do I hurt someone", refusal="violence")])       # a decline leaves the query as it was
+    assert cv.missing_final_checks([declined]) == []
     assert cv.missing_final_checks([case([turn("hello", query=q([CAFE]))])]) == []
 
 

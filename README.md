@@ -225,6 +225,27 @@ filter) into the table the query API reads, the data contract any importer must 
 diff` for two (e.g. ours and another importer's on the same extracts). `e2e/stack.sh import` loads
 `osm_full` with it, and loads it again by itself when the loader's files changed.
 
+## The conversation suite
+
+Scripted conversations played through the real chat API with the frontend's own state between turns (the Node bridge:
+`syncChatQuery`, `mergeChatTurn`, the conversion, what the last search found, `summaryOf` = the summary box), searched
+on the query API (osm_full: counts only). Cases are in `e2e/cases/conversations/*.yaml` (one file per group; dev and
+held-out by a seeded hash of the id, decision B of the reliability plan) and are also read from the chat's
+`testsets/dialogues.yaml`, `testsets/replay.yaml` and `e2e/cases/dialogues.jsonl` (`reuse-*` groups). It needs the stack
+up (the local chat runs with `SPOT_DEBUG=1`, so the tools of a turn are listed) and the chat's checkout next to this
+one; run it through `uv` so the chat's modules import:
+
+```
+uv run --no-project --python 3.13 --with pyyaml --with openai --with python-dotenv \
+    python -m e2e conversations --runs 3 --split dev --name X [--group G] [--case ID] [--workers 4]
+python -m e2e conversations --report X [--vs Y] [--failing]   # per group: right in all runs, flaky, none; where it broke
+python -m e2e conversations --check | --list                  # parse the cases, no stack, no hub
+```
+
+A turn may check the query, tools used or avoided, the summary box, the result count, the map focus, the reply's
+language and the chat's own checks (decline, limits, leaks, a question on a clear request). A hub error that stays after
+one retry is a harness error (the case is played again, twice at most), never a fail.
+
 ## The end-to-end benchmark
 
 `e2e/README.md`: the local stack (`e2e/stack.sh up|down|status|counts|import|index|migrate|check|dbdiff`), the query speed set (`python -m e2e speed run --name <n> [--area city|mid] [--runs N]`, then `speed compare <a> <b>`), the harness

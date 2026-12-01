@@ -223,8 +223,9 @@ def load_all(settings: Settings, reuse: bool = True) -> tuple[list[ConvCase], li
 
 
 def missing_final_checks(cases: list[ConvCase]) -> list[str]:
-    """Cases whose last turn expects no query (the final query is always checked)."""
-    return [c.id for c in cases if c.turns[-1].expect.query is None and not c.turns[-1].expect.refusal]
+    """The suite's own cases whose last turn expects no query (the final query is always checked). A reused case
+    is as its file wrote it."""
+    return [c.id for c in cases if c.source == "suite" and c.turns[-1].expect.query is None]
 
 
 # --------------------------------------------------------------------------- #
