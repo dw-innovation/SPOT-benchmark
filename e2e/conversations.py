@@ -342,6 +342,14 @@ STOPWORDS = {
 }
 
 
+def _cyrillic(letters: list[str]) -> str:
+    """Ukrainian has і, ї, є, ґ and never ы, э, ъ, ё (R1 review: every Ukrainian reply was read as Russian, so a
+    reply in Ukrainian to a Ukrainian message failed the language check). Without either, Russian, as before."""
+    lower = [c.lower() for c in letters]
+    uk = sum(c in "іїєґ" for c in lower)
+    return "uk" if uk > sum(c in "ыэъё" for c in lower) else "ru"
+
+
 def detect_language(text: str) -> str | None:
     """A rough language of a reply: the script, else the most stop words. None when it cannot tell."""
     letters = [c for c in text if c.isalpha()]
@@ -349,7 +357,7 @@ def detect_language(text: str) -> str | None:
         return None
     for name, low, high in (("el", "Ͱ", "Ͽ"), ("ar", "؀", "ۿ"), ("ru", "Ѐ", "ӿ")):
         if sum(low <= c <= high for c in letters) > len(letters) / 3:
-            return name
+            return _cyrillic(letters) if name == "ru" else name
     words = re.findall(r"[^\W\d_]+", text.lower())
     scores = {lang: sum(w in set(vocab) for w in words) for lang, vocab in STOPWORDS.items()}
     best = max(scores, key=scores.get)

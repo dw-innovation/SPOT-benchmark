@@ -227,6 +227,8 @@ def test_split_is_stable_and_about_one_in_four():
     ("Je ne peux pas faire cela, mais je peux chercher les cafés pour vous", "fr"),
     ("Βρήκα τα καφέ στην Αθήνα", "el"),
     ("Я нашёл кафе в Скопье", "ru"),
+    ("Аптеки в Охриді знайдено, пошук готовий для вас.", "uk"),
+    ("Я поставил поиск аптек в Охриде, вот что есть.", "ru"),
     ("OK", None),
 ])
 def test_language_guess(text, language):
