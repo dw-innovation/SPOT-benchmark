@@ -347,5 +347,6 @@
 {"bugs": ["RL7-leaks"], "repo": "Spot-Chatbot", "file": "tests/test_reliability_s7.py", "tests": ["test_rl7_the_stopped_reply_has_no_internal_wording"], "commits": ["e1ed433"]},
 {"bugs": ["RL7-vague"], "repo": "Spot-Chatbot", "file": "tests/test_reliability_s7.py", "tests": ["test_rl7_any_or_ask_accepts_a_query_or_one_question"], "commits": ["e1ed433"]},
 {"bugs": ["R2-focus-address"], "repo": "Spot-Chatbot", "file": "tests/test_reliability_r2.py", "tests": ["test_a_verb_before_an_address_is_not_part_of_the_place", "test_objects_next_to_an_address_are_a_search", "test_addresses_alone_still_move_the_map"], "commits": ["3c3631f"]},
-{"bugs": ["R2-lang-shared-word"], "repo": "Spot-Chatbot", "file": "tests/test_reliability_r2.py", "tests": ["test_one_shared_little_word_names_no_language", "test_two_little_words_still_name_the_language"], "commits": ["3c3631f"]}
+{"bugs": ["R2-lang-shared-word"], "repo": "Spot-Chatbot", "file": "tests/test_reliability_r2.py", "tests": ["test_one_shared_little_word_names_no_language", "test_two_little_words_still_name_the_language"], "commits": ["3c3631f"]},
+{"bugs": ["R2-bare-tool-reply"], "repo": "Spot-Chatbot", "file": "tests/test_reliability_r2.py", "tests": ["test_a_reply_that_is_only_a_tool_name_is_asked_again_and_the_decline_counts", "test_a_reply_that_names_a_tool_in_a_sentence_is_not_touched"], "commits": ["55cec7a"]}
 ]
