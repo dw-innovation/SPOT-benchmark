@@ -257,6 +257,18 @@ case format, ids as in `cases.yaml`) are merged with `merge` and scored by the s
 all runs). Everything real stays under `data/work/reliability/s1a/` and the run folder (git-ignored); what is printed is
 counts and shares. Tests: `e2e/tests/test_realconv.py` on invented rows.
 
+### Persona testing (session 2 of the reliability plan)
+
+`python -m e2e persona say|show|replay --dir <folder>` (`e2e/persona.py`): one chat turn per call in free mode, so a
+simulated user (an agent with a persona card) can read the answer and write the next message. It is the suite's own
+`play_turn` with an empty expectation: the frontend's real state between turns (kept in `<folder>/state.json`), the
+search on the query API, nothing checked. Each turn (reply, final query, tools, summary box, result count, the hop
+that failed) is appended to `<folder>/turns.jsonl`; `say --text "..."` plays one turn, `show` prints them, `replay
+--into <new folder> --turn N` sends the same user messages again (turn numbers are 0-based). A hub or area problem is
+a `harness` record and leaves the state as it was. A decline of a plain question shows as `status: failed`
+("declined but should answer"): that is the empty expectation, judge the reply. Places must be in the geocode cache.
+Tests: `e2e/tests/test_persona.py` on recorded answers.
+
 ## The end-to-end benchmark
 
 `e2e/README.md`: the local stack (`e2e/stack.sh up|down|status|counts|import|index|migrate|check|dbdiff`), the query speed set (`python -m e2e speed run --name <n> [--area city|mid] [--runs N]`, then `speed compare <a> <b>`), the harness

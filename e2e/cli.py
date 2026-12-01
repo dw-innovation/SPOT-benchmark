@@ -30,7 +30,7 @@ from pathlib import Path
 
 from . import cases as case_sets
 from . import conversations
-from . import realconv
+from . import persona, realconv
 from . import gold
 from . import speed
 from . import real
@@ -299,6 +299,7 @@ def main(argv: list[str] | None = None) -> int:
 
     conversations.add_arguments(sub)
     realconv.add_arguments(sub)
+    persona.add_arguments(sub)
 
     sub.add_parser("schema", help="compare every copy of the IMR schema imr.v2 and of the length vectors with the query API's")
 
@@ -310,6 +311,8 @@ def main(argv: list[str] | None = None) -> int:
         from . import browser  # needs Playwright, only for this command
         return browser.main(args.rest)
     settings = load_settings()
+    if args.command == "persona":
+        return persona.command(args, settings, stack_env, commits)
     if args.command == "real-conversations":
         return realconv.command(args, settings, stack_env, commits)
     if args.command == "conversations":
