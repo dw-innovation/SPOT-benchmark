@@ -139,7 +139,8 @@ cases:
             - {source: 1, target: 2, type: distance, value: 300 m}
 
 # Session 6: a main road, a range or a minimum distance on its own or in German, a quoted name, a number of one object,
-# a second relation, a house number (invented look-alikes of the catalogue's group 6).
+# a second relation, a house number (invented look-alikes of the catalogue's group 6). The chat's fixes for them run
+# behind SPOT_EXTRA_CHECKS (off by default): on the default chat these cases may fail; with the setting on they passed.
 - id: RL-dropped-14
   group: rl-dropped
   turns:
