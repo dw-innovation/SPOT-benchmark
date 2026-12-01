@@ -3,6 +3,7 @@
     python -m e2e run --path oneshot|chat|both --set quick --db osm_full --runs 3
     python -m e2e report <run folder> [--vs <run folder>] [--categories] [--json]
     python -m e2e conversations --runs 3 --split dev --name X   # the conversation suite (e2e/conversations.py)
+    python -m e2e real-conversations prepare|run|measure|labelled   # logged conversations (e2e/realconv.py)
     python -m e2e real --sample 300              # logged prompts, privately: failure rates and latency
     python -m e2e geocode "Bonn" "Skopje"        # or --set NAME, or --from-run <run folder>
     python -m e2e diff <run A> <run B>
@@ -29,6 +30,7 @@ from pathlib import Path
 
 from . import cases as case_sets
 from . import conversations
+from . import realconv
 from . import gold
 from . import speed
 from . import real
@@ -296,6 +298,7 @@ def main(argv: list[str] | None = None) -> int:
     speed_cmd.add_argument("--limit", type=int, help="only the first N cases")
 
     conversations.add_arguments(sub)
+    realconv.add_arguments(sub)
 
     sub.add_parser("schema", help="compare every copy of the IMR schema imr.v2 and of the length vectors with the query API's")
 
@@ -307,6 +310,8 @@ def main(argv: list[str] | None = None) -> int:
         from . import browser  # needs Playwright, only for this command
         return browser.main(args.rest)
     settings = load_settings()
+    if args.command == "real-conversations":
+        return realconv.command(args, settings, stack_env, commits)
     if args.command == "conversations":
         return conversations.command(args, settings, stack_env, commits)
     if args.command == "run":

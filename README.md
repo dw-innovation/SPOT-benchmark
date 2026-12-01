@@ -246,6 +246,17 @@ A turn may check the query, tools used or avoided, the summary box, the result c
 language and the chat's own checks (decline, limits, leaks, a question on a clear request). A hub error that stays after
 one retry is a harness error (the case is played again, twice at most), never a fail.
 
+### Logged conversations (session 1a of the reliability plan)
+
+`python -m e2e real-conversations prepare|merge|run|measure|labelled` (`e2e/realconv.py`; add `--with pyarrow` to the
+`uv run` line above): conversations out of the prompt log (one user, pauses under ten minutes; the log keeps no
+session), sampled whole with a fixed seed, places swapped for recorded ones of the same kind (the geocode cache and the
+test regions, never Nominatim), played through the suite's runner and measured: valid searches, declines, searches that
+failed, the coverage check's notes, by language, length and turn position. Hand labels (`labels.yaml` in the suite's
+case format, ids as in `cases.yaml`) are merged with `merge` and scored by the suite's own checks (`labelled`: right in
+all runs). Everything real stays under `data/work/reliability/s1a/` and the run folder (git-ignored); what is printed is
+counts and shares. Tests: `e2e/tests/test_realconv.py` on invented rows.
+
 ## The end-to-end benchmark
 
 `e2e/README.md`: the local stack (`e2e/stack.sh up|down|status|counts|import|index|migrate|check|dbdiff`), the query speed set (`python -m e2e speed run --name <n> [--area city|mid] [--runs N]`, then `speed compare <a> <b>`), the harness
