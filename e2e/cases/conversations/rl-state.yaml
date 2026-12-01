@@ -146,15 +146,17 @@ cases:
     - user: Kaiserstrasse 7, Troisdorf
       expect: {query: empty, focus: true, results: none}
 
+# Session 4 decided: a swapped pair is a valid point too (latitude 6.96, longitude 50.94), so the chat cannot know
+# it was swapped; it keeps the numbers as typed and says which one it read as the latitude, so the user notices.
 - id: RL-state-13
   group: rl-state
   turns:
     - user: "6.9583, 50.9412"
-      expect: {query: empty, focus: true, results: none}
+      expect: {query: empty, focus: true, results: none, reply_matches: ["latitude"]}
     - user: any pharmacy within 200 m of there?
       expect:
         query:
-          area: {type: circle, value: "50.9412, 6.9583", radius: 200 m}
+          area: {type: circle, value: "6.9583, 50.9412", radius: 200 m}
           entities: [{id: 0, name: pharmacy, type: nwr}]
 
 - id: RL-state-14
