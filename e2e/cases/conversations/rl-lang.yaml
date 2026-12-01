@@ -196,7 +196,8 @@ cases:
 - id: RL-lang-21
   group: rl-lang
   turns:
-    - user: the stops of bus line 66 in Bonn
+    # session 5: line 66 in Bonn is a tram (light rail); bus 66 runs in Aachen
+    - user: the stops of bus line 66 in Aachen
       expect:
         query: any
         results: some
