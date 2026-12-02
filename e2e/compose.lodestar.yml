@@ -209,6 +209,8 @@ services:
       LLM_TEMPERATURE: ${LLM_TEMPERATURE:-}
       # RL9-tool-subsets: the chat's tool subsets from the shell (empty = the chat's default, off)
       SPOT_TOOL_SUBSETS: ${SPOT_TOOL_SUBSETS:-}
+      # RL10-examples: the chat's worked examples from the shell (empty = the chat's default, fixed)
+      SPOT_EXAMPLES: ${SPOT_EXAMPLES:-}
       LLM_NO_CACHE: "1"
       SPOT_RATE_LIMIT: "0"       # the benchmark sends many turns from one client
       SPOT_DEBUG: "1"            # the answer lists the tools a turn called (the conversation suite checks them)
