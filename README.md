@@ -249,7 +249,8 @@ one retry is a harness error (the case is played again, twice at most), never a 
 To measure a model setting of the chat, start the stack with it: `LLM_REASONING_EFFORT=low ./bench stack up` (or
 `LLM_TEMPERATURE=...`); only the chat is recreated, and `./bench stack up` without them goes back to the hub's defaults
 (the chat then sends neither). The official chat run (`./bench official --path chat`) takes the same variables from the
-shell.
+shell. The chat's own switches `SPOT_TOOL_SUBSETS` and `SPOT_EXAMPLES` (worked examples: `both`, the default, `retrieved`
+or `fixed`, the chat as before session 10 of the reliability plan) are passed the same way.
 
 The groups `rl-state`, `rl-wording`, `rl-lang`, `rl-dropped` and `rl-vague` (ids `RL-<kind>-<n>`, session 3b) are
 invented look-alikes of the failure catalogue's kinds, written to fail or flap on the chat as it stood on 1 Dec 2026 and

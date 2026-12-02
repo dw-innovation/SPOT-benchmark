@@ -1,8 +1,8 @@
-"""RL10-examples: the chat's bank of worked examples (SPOT_EXAMPLES=retrieved or both) holds invented turns only.
-No bank message or reply shares a run of 4 words with a sentence of the e2e case sets, nor a run of 6 words with a
+"""RL10-examples: the chat's bank of worked examples (SPOT_EXAMPLES=both, the default, or retrieved) holds invented
+turns only. No bank message or reply shares a run of 4 words with a sentence of the e2e case sets, nor a run of 6 words with a
 user turn of the conversation suite (its own cases and the reused dialogues, replay cases and e2e dialogues); the
 chat's own test checks the official gold. And the local stack's chat takes the setting from the shell that starts it
-(`SPOT_EXAMPLES=retrieved ./bench stack up`)."""
+(`SPOT_EXAMPLES=fixed ./bench stack up` for the chat as before session 10)."""
 
 from pathlib import Path
 
