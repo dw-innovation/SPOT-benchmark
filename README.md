@@ -225,6 +225,61 @@ filter) into the table the query API reads, the data contract any importer must 
 diff` for two (e.g. ours and another importer's on the same extracts). `e2e/stack.sh import` loads
 `osm_full` with it, and loads it again by itself when the loader's files changed.
 
+## The conversation suite
+
+Scripted conversations played through the real chat API with the frontend's own state between turns (the Node bridge:
+`syncChatQuery`, `mergeChatTurn`, the conversion, what the last search found, `summaryOf` = the summary box), searched
+on the query API (osm_full: counts only). Cases are in `e2e/cases/conversations/*.yaml` (one file per group; dev and
+held-out by a seeded hash of the id) and are also read from the chat's
+`testsets/dialogues.yaml`, `testsets/replay.yaml` and `e2e/cases/dialogues.jsonl` (`reuse-*` groups). It needs the stack
+up (the local chat runs with `SPOT_DEBUG=1`, so the tools of a turn are listed) and the chat's checkout next to this
+one; run it through `uv` so the chat's modules import:
+
+```
+uv run --no-project --python 3.13 --with pyyaml --with openai --with python-dotenv \
+    python -m e2e conversations --runs 3 --split dev --name X [--group G] [--case ID] [--workers 4]
+python -m e2e conversations --report X [--vs Y] [--failing]   # per group: right in all runs, flaky, none; where it broke
+python -m e2e conversations --check | --list                  # parse the cases, no stack, no hub
+```
+
+A turn may check the query, tools used or avoided, the summary box, the result count, the map focus, the reply's
+language and the chat's own checks (decline, limits, leaks, a question on a clear request). A hub error that stays after
+one retry is a harness error (the case is played again, twice at most), never a fail.
+
+To measure a model setting of the chat, start the stack with it: `LLM_REASONING_EFFORT=low ./bench stack up` (or
+`LLM_TEMPERATURE=...`); only the chat is recreated, and `./bench stack up` without them goes back to the hub's defaults
+(the chat then sends neither). The official chat run (`./bench official --path chat`) takes the same variables from the
+shell. The chat's own switch `SPOT_EXAMPLES` (worked examples: `both`, the default, or `fixed`, the chat without the bank
+of examples) is passed the same way.
+
+The groups `rl-state`, `rl-wording`, `rl-lang`, `rl-dropped` and `rl-vague` (ids `RL-<kind>-<n>`) are
+invented look-alikes of the failure catalogue's kinds, written to fail or flap on the chat as it stood on 1 Dec 2026 and
+to be right once the fix sessions are done. The suite compares a circle's coordinates and an object's name in a settled
+form (";" as ",", accents folded), so such spellings are not false fails; the search itself is not changed.
+
+### Logged conversations
+
+`python -m e2e real-conversations prepare|merge|run|measure|labelled` (`e2e/realconv.py`; add `--with pyarrow` to the
+`uv run` line above): conversations out of the prompt log (one user, pauses under ten minutes; the log keeps no
+session), sampled whole with a fixed seed, places swapped for recorded ones of the same kind (the geocode cache and the
+test regions, never Nominatim), played through the suite's runner and measured: valid searches, declines, searches that
+failed, the coverage check's notes, by language, length and turn position. Hand labels (`labels.yaml` in the suite's
+case format, ids as in `cases.yaml`) are merged with `merge` and scored by the suite's own checks (`labelled`: right in
+all runs). Everything real stays under `data/work/reliability/s1a/` and the run folder (git-ignored); what is printed is
+counts and shares. Tests: `e2e/tests/test_realconv.py` on invented rows.
+
+### Persona testing
+
+`python -m e2e persona say|show|replay --dir <folder>` (`e2e/persona.py`): one chat turn per call in free mode, so a
+simulated user (an agent with a persona card) can read the answer and write the next message. It is the suite's own
+`play_turn` with an empty expectation: the frontend's real state between turns (kept in `<folder>/state.json`), the
+search on the query API, nothing checked. Each turn (reply, final query, tools, summary box, result count, the hop
+that failed) is appended to `<folder>/turns.jsonl`; `say --text "..."` plays one turn, `show` prints them, `replay
+--into <new folder> --turn N` sends the same user messages again (turn numbers are 0-based). A hub or area problem is
+a `harness` record and leaves the state as it was. A decline of a plain question shows as `status: failed`
+("declined but should answer"): that is the empty expectation, judge the reply. Places must be in the geocode cache.
+Tests: `e2e/tests/test_persona.py` on recorded answers.
+
 ## The end-to-end benchmark
 
 `e2e/README.md`: the local stack (`e2e/stack.sh up|down|status|counts|import|index|migrate|check|dbdiff`), the query speed set (`python -m e2e speed run --name <n> [--area city|mid] [--runs N]`, then `speed compare <a> <b>`), the harness
