@@ -329,3 +329,38 @@ Some e2e tests need the stack, Docker or the sibling checkouts and are skipped w
 scorer's tests load `cross-encoder/nli-deberta-v3-base` (downloaded once into the Hugging Face cache).
 
 This repository has no remote yet: it is local until the team decides where it goes.
+
+## The review split (`reviewsplit/`)
+
+Tools that slim the change set and split it into small review pull requests (their
+notes are in the chat repository). Run from this folder; the repositories sit side by side
+(`LODESTAR_ROOT`).
+
+```
+python -m reviewsplit lines [--repo R] [--base REF] [--json] [--hunks] [--inventory FILE]
+python -m reviewsplit changes hunks --out HUNKS.jsonl --commits COMMITS.jsonl [--repo R]
+python -m reviewsplit changes map --hunks HUNKS.jsonl --commits COMMITS.jsonl --groups GROUPS.yaml --out CHANGES.yaml
+python -m reviewsplit changes check CHANGES.yaml --hunks HUNKS.jsonl
+python -m unittest reviewsplit.tests.test_lines reviewsplit.tests.test_changes
+```
+
+`lines` classifies every added and removed line of `git diff <merge-base> HEAD` per repository against its base
+(the frontend against `origin/main` and `origin/feat/spot-chat-api` merged, the others against `origin/main`): code
+logic (what a reviewer must understand), comments and docstrings, blank lines, prompt text, UI copy, word lists and regex tables, tests, data,
+docs, plans, tooling. Python is read with `tokenize`, TypeScript and the rest by a line heuristic. `--inventory` writes
+one JSON row per changed file with its counts, the commits and the step ids named in their messages.
+
+A base may be two refs joined by `+` (the frontend's `origin/main+origin/feat/spot-chat-api`: both merged, a
+conflicted file such as the lockfile takes the first ref's side), and a base that is not in head's history (the
+benchmark's `origin/main`, which holds rewritten copies of the work) is diffed as it is, so lines already on it are
+not counted.
+
+`changes` is the change map: `hunks` lists every hunk with the commits its lines come from (`git blame` for added
+lines, `git blame --reverse` for removed ones; a merge's own resolution counts for no change), `map` puts each hunk
+into one change (a commit's change by the subject rules of GROUPS.yaml, else its first step id; a hunk by the most
+lines, or by a path rule), records the other changes of a mixed hunk as dependencies (`depends_on` when the shared
+hunk holds code logic, `soft_after` otherwise) and sends plans to `<repo>:excluded`; `check` proves every hunk is in
+exactly one change.
+
+`reviewsplit/excluded.txt` lists the paths the equality script leaves out and no review PR carries (the plans, the
+hand-over papers, `scripts/lodestar_status.sh`, `data/work/`), one `<repository> <path or glob>` per line.
